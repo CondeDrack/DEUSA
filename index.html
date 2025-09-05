@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Você 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: pink;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      color: white;
+      z-index: 2;
+    }
+
+    .foto {
+      width: 350px;
+      height: 350px;
+      border-radius: 15px;
+      margin: 0 auto 15px auto;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-color: black;
+      transition: background-image 0.5s ease-in-out;
+      border: 4px solid transparent;
+      animation: neon 2s infinite;
+    }
+
+    @keyframes neon {
+      0%, 100% { border-color: #ff4da6; box-shadow: 0 0 25px #ff4da6; }
+      50% { border-color: #ff80c0; box-shadow: 0 0 40px #ff80c0; }
+    }
+
+    .clique {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 5px black;
+      animation: pisca 1s infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes pisca {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    .seta {
+      display: block;
+      font-size: 2rem;
+      margin-top: 5px;
+      animation: sobeDesce 1s infinite;
+    }
+
+    @keyframes sobeDesce {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .frase {
+      font-size: 1.5rem;
+      font-weight: bold;
+      padding: 15px 20px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 15px;
+      display: inline-block;
+      min-height: 50px;
+      cursor: pointer;
+    }
+
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: flutua 5s linear infinite;
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    @keyframes flutua {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="clique">
+      Clique na frase 
+      <span class="seta">⬇</span>
+    </div>
+
+    <div id="foto" class="foto" style="background-image: url('minhafoto.jpg');"></div>
+
+    <div id="frase" class="frase"></div>
+  </div>
+
+  <script>
+    const frases = [
+      "Você sabe que é muito especial para mim 💖",
+      "Nunca se esqueça do quanto eu te amo meu bem ✨",
+      "Eu sempre vou estar do seu lado independente do b.o ate pq 🤝",
+      "São esses momentos que me fazem sempre me lembrar o quanto eu te amo 😍",
+      "Eu Te Quero bem hoje e sempre bibi Deusa perfeita ❤️",
+      "Sinto Sdd de todos os dias tinhamos juntos, eu tinha um emprego merda mas tinha vc ao meu lado🌸",
+      "Afinal de contas nao tem como nao amar e sentir sdd constante da mulher por quem eu ja queimei a mao com pao de queijo hihihi 🌟"
+    ];
+
+    const fotos = [
+      "minhafoto.jpg",
+      "foto2.jpg",
+      "foto3.jpg",
+      "foto4.jpg",
+      "foto5.jpg",
+      "foto6.jpg",
+      "foto7.jpg"
+    ];
+
+    let index = 0;
+    let intervaloDigitar;
+    const fraseEl = document.getElementById("frase");
+    const fotoEl = document.getElementById("foto");
+
+    function digitarTexto(texto, elemento, callback) {
+      clearInterval(intervaloDigitar);
+      let i = 0;
+      elemento.textContent = "";
+      intervaloDigitar = setInterval(() => {
+        elemento.textContent += texto.charAt(i);
+        i++;
+        if (i >= texto.length) {
+          clearInterval(intervaloDigitar);
+          if (callback) callback();
+        }
+      }, 50);
+    }
+
+    // Primeira frase
+    digitarTexto(frases[index], fraseEl);
+
+    fraseEl.addEventListener("click", () => {
+      index = (index + 1) % frases.length;
+      fotoEl.style.backgroundImage = `url('${fotos[index % fotos.length]}')`;
+      digitarTexto(frases[index], fraseEl);
+    });
+
+    function criarCoracao() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      const cores = ["❤️","💖","💜","💙","💚","💛","🧡"];
+      heart.textContent = cores[Math.floor(Math.random() * cores.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 6000);
+    }
+
+    setInterval(criarCoracao, 500);
+  </script>
+</body>
+</html>
